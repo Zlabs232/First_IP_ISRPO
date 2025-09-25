@@ -13,7 +13,10 @@
 
         static void Main(string[] args)
         {
-            PrintBoard();
+            while (true)
+            {
+                PrintBoard();
+            }
         }
 
         static void PrintBoard()
@@ -37,7 +40,22 @@
 
         static void PlayerMove()
         {
-
+            int move;
+            while (true)
+            {
+                Console.WriteLine("Ваш ход(1-9): ");
+                if(int.TryParse(Console.ReadLine(), out move) && move >= 1 && move <= 9)
+                {
+                    int row = (move - 1) / 3;
+                    int col = (move - 1) % 3;
+                    if (board[row, col] != player && board[row, col] != bot)
+                    {
+                        board[row, col] = player;
+                        break;
+                    }
+                }
+                Console.WriteLine("Некорректный ход, попробуйте снова.") ;
+            }
         }
 
         static void BotMove()
