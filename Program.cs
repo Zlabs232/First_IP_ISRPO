@@ -13,7 +13,37 @@
 
         static void Main(string[] args)
         {
-            
+            while (true)
+            {
+                PrintBoard();
+                PlayerMove();
+                if (CheckWin(player))
+                {
+                    PrintBoard();
+                    Console.WriteLine("Вы выиграли!");
+                    break;
+                }
+                if (IsDraw())
+                {
+                    PrintBoard();
+                    Console.WriteLine("Ничья!");
+                    break;
+                }
+
+                BotMove();
+                if (CheckWin(bot))
+                {
+                    PrintBoard();
+                    Console.WriteLine("Бот выиграл!");
+                    break;
+                }
+                if (IsDraw())
+                {
+                    PrintBoard();
+                    Console.WriteLine("Ничья!");
+                    break;
+                }
+            }
         }
 
         static void PrintBoard()
