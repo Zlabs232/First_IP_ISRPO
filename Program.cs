@@ -16,6 +16,7 @@
             while (true)
             {
                 PrintBoard();
+                PlayerMove();
             }
         }
 
@@ -65,12 +66,39 @@
 
         static bool TryCompleteLine(char symbol)
         {
+            for(int i = 0; i < 3; i++)
+            {
+                if (CountLine(symbol, i, 0, 0, 1)) return true;
 
+                if (CountLine(symbol, 0, i, 1, 0)) return true;
+            }
+
+            if (CountLine(symbol, 0, 0, 1, 1)) return true;
+            if (CountLine(symbol, 0, 2, 1, -1)) return true;
+
+            return false;
         }
 
         static bool CountLine(char symbol, int row, int col, int dRow, int dCol)
         {
-
+            int countSymbol = 0;
+            int emptyRow = -1, emptyCol = -1;
+            for(int k = 0; k < 3; k++)
+            {
+                char c = board[row + k * dRow, col + k * dCol];
+                if(c == symbol) countSymbol++;
+                else if(c != player && c != bot)
+                {
+                    emptyRow = row + k * dRow;
+                    emptyCol = col + k * dCol;
+                }
+            }
+            if(countSymbol == 2 && emptyRow != -1)
+            {
+                board[emptyRow, emptyCol] = bot;
+                return true;
+            }
+            return false;
         }
 
         static bool CheckWin(char symbol)
