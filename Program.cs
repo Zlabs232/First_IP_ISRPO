@@ -13,11 +13,7 @@
 
         static void Main(string[] args)
         {
-            while (true)
-            {
-                PrintBoard();
-                PlayerMove();
-            }
+            
         }
 
         static void PrintBoard()
@@ -61,7 +57,23 @@
 
         static void BotMove()
         {
+            if (TryCompleteLine(bot)) return;
 
+            if (TryCompleteLine(player)) return;
+
+            if (board[1, 1] != player && board[1, 1] != bot)
+            {
+                board[1, 1] = bot;
+                return;
+            }
+
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    if (board[i, j] != player && board[i, j] != bot)
+                    {
+                        board[i, j] = bot;
+                        return;
+                    }
         }
 
         static bool TryCompleteLine(char symbol)
